@@ -42,7 +42,7 @@ jobs:
               old = []
           if len(new) == 0 or len(new) < len(old):
               print(f'bad output {len(old)} -> {len(new)}, restoring previous files')
-              subprocess.call(['git', 'checkout', '--', 'movies.json', 'movie_ids.json', 'savelinks_cache.json', 'state.json'])
+              subprocess.call(['git', 'checkout', '--', 'movies.json', 'movie_ids.json', 'savelinks_cache.json', 'state.json', 'hosts_cache.json', 'pixeldrain.json', 'entries.json'])
           else:
               print(f'ok {len(old)} -> {len(new)}')
           PY
@@ -50,5 +50,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add movies.json movie_ids.json savelinks_cache.json state.json
+          git add movies.json movie_ids.json savelinks_cache.json state.json hosts_cache.json pixeldrain.json entries.json
           git diff --staged --quiet || (git commit -m "Auto-update MLSBD catalog [skip ci]" && git push)
